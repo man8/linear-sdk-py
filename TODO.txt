@@ -1,0 +1,88 @@
+# Linear SDK for Python Development TODO
+
+## Planning Phase
+- [x] Create SPEC.md based on MAN8-4945 requirements (AI) - DONE
+- [x] Create README.md with project overview (AI) - DONE
+- [x] Design project structure and module organization (AI) - DONE
+- [x] Update documentation to remove client-specific references (AI) - DONE
+- [x] Review SPEC.md and provide feedback (user) - DONE
+- [x] Finalize API design and usage patterns (AI) - DONE
+- [x] Create pyproject.toml with uv dependency management (AI) - DONE
+
+## Implementation Phase
+- [x] Set up project skeleton with proper module structure (AI) - DONE
+- [x] Implement Pydantic models for Linear entities (AI) - DONE
+- [x] Implement GraphQL query builders and fragments (AI) - DONE
+- [x] Implement tests with stub code using pytest-recorder (AI) - DONE
+- [x] Implement core LinearClient with read-only support (AI) - DONE
+- [x] Implement rate limiting with easylimit (AI) - DONE (included in LinearClient)
+- [x] Implement pagination and cursor handling (AI) - DONE (iterators implemented)
+- [x] Implement error handling and custom exceptions (AI) - DONE (all exceptions handled)
+- [x] Implement remaining API operations (cycles, labels, workflows, etc.) (AI) - DONE
+- [x] Fix model validation and test failures (AI) - DONE
+- [x] Fix rate limiter causing slow tests (AI) - DONE
+
+## Linear's Native Read-Only Tokens (Confirmed)
+- [x] Linear DOES support read-only Personal API Keys (confirmed via UI)
+    - Users can select "Read" permissions when creating Personal API Keys
+    - This provides native read-only access at the API level
+    - This feature may not be fully documented in their public docs yet
+- [x] Document Linear API reference: https://linear.app/developers/graphql
+- [x] Decision: Implemented Option 2 - Kept as optional "dry-run" mode for testing
+    - Renamed read_only to dry_run throughout codebase
+    - Changed default from True to False
+    - Updated all documentation to reflect new positioning
+    - Added comment to Linear issue MAN8-4945 explaining the change
+
+## Testing & Validation Phase
+- [x] Configure dry-run mode as optional testing feature (AI) - DONE
+- [x] Test against user-supplied Linear token (read only!) (user + AI) - DONE
+- [x] Retrieve cassettes using user-supplied token (still read-only operations only) (user + AI) - completed
+- [x] Investigate and potentially file easylimit bug report - DONE (filed as MAN8-4947)
+- [x] Remove unnecessary RateLimiter wrapper and use easylimit directly - DONE
+- [x] Update easylimit bug report with findings from draft fix testing - DONE
+- [x] Configure uv to use specific easylimit branch and verify fix - DONE
+- [x] Update RateLimiter to use new limit/period API - DONE
+- [x] Switch easylimit dependency back to main branch after merge - DONE
+- [x] Remove disable_rate_limit workaround completely - DONE
+- [x] Fix incorrect usage of easylimit context manager - DONE
+- [x] Fixed circular import issues preventing tests from running - DONE
+- [x] Updated test suite to match current dry_run API (was read_only) - DONE
+- [x] Verified Pydantic model forward references are properly resolved - DONE
+- [ ] Capture cassettes
+- [ ] Fix remaining model field issues in unit tests (missing sub_issue_count, issue_count fields)
+- [ ] Complete implementation of remaining operations (cycles, documents, etc.)
+- [ ] Add integration tests for all major operations (AI)
+- [ ] Consider Linear's multiple issue estimate options (incl points and T-shirt sizes)
+- [ ] Validate solution (human)
+
+## Documentation & Polish
+- [ ] Write comprehensive docstrings for all public APIs (AI)
+- [ ] Create example scripts demonstrating common use cases (AI)
+- [ ] Add type hints and ensure mypy compliance (AI)
+- [ ] Set up GitHub Actions for CI/CD (AI)
+
+## Future/Later
+- [x] Confirm project name (`linear-sdk-py`): is this name generally unused, e.g. on PyPI?
+    - "pylinear" and "Pylinear" are taken (linear algebra package from 2016)
+    - "linear-python" is also taken (recently published Dec 2024)
+    - Available alternatives: "py-linear-api", "linear-sdk", "python-linear-client"
+- [ ] Come up with a new name. The alternatives are not appealing to me.  We need to explore and ideate some more.
+- [ ] Implement optional implied due dates:
+    - TO BE REFINED (AI)
+    - If an issue with a due date is blocked by another issue without a due date (or later due date), that blocker should present the same due date.
+    - If an issue is in a project or milestone with a due date, the issue should inherit that due date unless it also has an earlier due date
+    - If an issue is in a cycle, it should present a due date no later than the end of that cycle
+    - These options should be individually configurable and only present in the response (not be written back to Linear).  Such implied due dates could be identified in the output by also including a virtual label.
+- [ ] Once easylimit is on PyPI, switch from git dependency
+- [ ] Add async support with httpx
+- [ ] Implement webhook support
+- [ ] Create CLI tool for common operations
+- [ ] Clean up licensing, author and contact addresses in prep for open-sourced release
+- [ ] Anonymize captured cassettes
+- [ ] Mention Linear's official TypeScript SDK and export/import tooling
+- [ ] Consider features offered by official TypeScript library that we should consider adding here
+- [ ] Document list of known alternative clients with a comparison table
+- [ ] Publish to separate GitHub repo as open-source
+- [ ] Release on PyPI with proper versioning
+- [ ] Set up documentation on ReadTheDocs
